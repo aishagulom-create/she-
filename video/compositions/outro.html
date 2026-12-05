@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #12152b; }
+    #outro-wrap { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+    #outro-logo { width: 96px; height: 96px; color: #4f46e5; margin: 0 auto; }
+    #outro-h { font-size: 120px; font-weight: 900; letter-spacing: -4px; line-height: 1; margin-top: 20px; }
+    #outro-h b { color: #4f46e5; }
+    #outro-sub { font-size: 44px; font-weight: 700; color: #4f46e5; margin-top: 26px; }
+    #outro-pill { font-size: 30px; color: #4a4f6e; margin-top: 18px; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="outro-wrap">
+      <div id="outro-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor"/></svg></div>
+      <div id="outro-h">Compass<b>.</b></div>
+      <div id="outro-sub">No student is missed.</div>
+      <div id="outro-pill">Belong · Keep up · Stay motivated</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#outro-logo', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, 0);
+    tl.fromTo('#outro-h', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.2);
+    tl.fromTo('#outro-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.9);
+    tl.fromTo('#outro-pill', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 1.4);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

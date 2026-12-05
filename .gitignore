@@ -1,0 +1,6 @@
+Compass.zip
+video/renders/
+video/.hyperframes/
+video/.media/
+.claude/
+node_modules/

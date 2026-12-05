@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    #planner-frame { position: absolute; left: 222px; top: 40px; width: 1476px; height: 846px; border-radius: 18px; overflow: hidden; background: #f5f6fb; box-shadow: 0 30px 80px rgba(30, 34, 80, .18), 0 2px 6px rgba(30, 34, 80, .08); }
+    #planner-bar { position: absolute; left: 0; top: 0; right: 0; height: 56px; background: #fff; border-bottom: 1px solid #e6e8f0; display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 2; }
+    #planner-bar i { width: 12px; height: 12px; border-radius: 50%; background: #e3e5ee; display: block; }
+    #planner-url { margin-left: 14px; background: #f0f1f8; color: #4a4f6e; font-size: 18px; padding: 4px 14px; border-radius: 99px; }
+    #planner-who { margin-left: auto; color: #4f46e5; background: #eef0ff; font-weight: 700; font-size: 28px; padding: 2px 18px; border-radius: 99px; }
+    #planner-view { position: absolute; left: 0; top: 56px; width: 1476px; height: 790px; overflow: hidden; }
+    #planner-page { position: absolute; left: 0; top: 0; width: 1600px; height: 2315px; transform-origin: 0 0; }
+    #planner-page img { position: absolute; left: 0; top: 0; width: 1600px; height: 2315px; }
+    #planner-page .mark { position: absolute; border-style: solid; border-color: #4f46e5; background: rgba(79, 70, 229, .06); }
+    #planner-page .label { position: absolute; background: #12152b; color: #fff; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+  </style>
+  <div id="root" data-composition-id="planner" data-width="1920" data-height="1080">
+    <div id="planner-frame" data-layout-allow-overflow>
+      <div id="planner-bar"><i></i><i></i><i></i><span id="planner-url" data-layout-ignore>localhost:3000/#/planner</span><span id="planner-who">Student · Planner</span></div>
+      <div id="planner-view" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="planner-page">
+          <img id="planner-img" src="assets/shots/s_planner.png" alt="">
+      <div id="planner-m0" class="mark" style="left:259.476px;top:163.976px;width:1241.048px;height:62.048px;border-width:4.262px;border-radius:14.917px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="planner-l0" class="label" style="left:259.476px;top:100.047px;font-size:31.964px;padding:7.458px 14.917px;border-radius:10.655px">Heavy week: 2 weeks’ notice</div>
+      <div id="planner-m1" class="mark" style="left:278.681px;top:325.181px;width:1202.639px;height:293.358px;border-width:4.16px;border-radius:14.559px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="planner-l1" class="label" style="left:278.681px;top:628.937px;font-size:31.198px;padding:7.279px 14.559px;border-radius:10.399px">Workload by week</div>
+      <div id="planner-m2" class="mark" style="left:881.086px;top:894.18px;width:617.827px;height:311.827px;border-width:3.457px;border-radius:12.099px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="planner-l2" class="label" style="left:881.086px;top:842.328px;font-size:25.926px;padding:6.049px 12.099px;border-radius:8.642px">Peer study groups</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set('#planner-page', { x: 0, y: -2.597, scale: 0.923 }, 0);
+    tl.fromTo('#planner-view', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0);
+    tl.to('#planner-page', { x: -36.9, y: -60.254, scale: 0.969, duration: 4.6, ease: 'none' }, 0);
+    tl.to('#planner-page', { x: -369, y: -758.125, scale: 1.153, duration: 1.6, ease: 'power2.inOut' }, 4.6);
+    tl.to('#planner-page', { x: -398.52, y: -811.722, scale: 1.172, duration: 2.3, ease: 'power2.inOut' }, 6.2);
+    tl.fromTo('#planner-m0', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 1.3);
+    tl.fromTo('#planner-l0', { opacity: 0, y: 10.655 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 1.42);
+    tl.to(['#planner-m0', '#planner-l0'], { opacity: 0, duration: 0.25, ease: 'power1.in' }, 3.45);
+    tl.fromTo('#planner-m1', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 3.6);
+    tl.fromTo('#planner-l1', { opacity: 0, y: -10.399 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 3.72);
+    tl.to(['#planner-m1', '#planner-l1'], { opacity: 0, duration: 0.25, ease: 'power1.in' }, 6.25);
+    tl.fromTo('#planner-m2', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 6.4);
+    tl.fromTo('#planner-l2', { opacity: 0, y: 8.642 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 6.52);
+    
+    window.__timelines["planner"] = tl;
+  </script>
+</template>

@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #12152b; }
+    #title-wrap { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+    #title-logo { width: 120px; height: 120px; color: #4f46e5; margin: 0 auto; }
+    #title-h { font-size: 150px; font-weight: 900; letter-spacing: -5px; line-height: 1; margin-top: 26px; }
+    #title-h b { color: #4f46e5; }
+    #title-sub { font-size: 40px; color: #4a4f6e; margin-top: 22px; }
+    #title-phases { position: absolute; left: 460px; right: 460px; top: 790px; display: flex; gap: 8px; }
+    #title-phases div { flex: 1; height: 10px; border-radius: 6px; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="title-wrap">
+      <div id="title-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor"/></svg></div>
+      <div id="title-h">Compass<b>.</b></div>
+      <div id="title-sub">First-semester success, for every student.</div>
+    </div>
+    <div id="title-phases"><div id="title-ph0" style="background:#6366f1"></div><div id="title-ph1" style="background:#0ea5e9"></div><div id="title-ph2" style="background:#10b981"></div><div id="title-ph3" style="background:#f59e0b"></div><div id="title-ph4" style="background:#ec4899"></div><div id="title-ph5" style="background:#8b5cf6"></div></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#title-logo', { opacity: 1, scale: 0.8, rotation: -60 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0.1);
+    tl.fromTo('#title-h', { opacity: 1, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0);
+    tl.fromTo('#title-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.9);
+    tl.fromTo('#title-ph0', { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 1.4);
+    tl.fromTo('#title-ph1', { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 1.52);
+    tl.fromTo('#title-ph2', { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 1.64);
+    tl.fromTo('#title-ph3', { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 1.76);
+    tl.fromTo('#title-ph4', { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 1.88);
+    tl.fromTo('#title-ph5', { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.4, ease: 'power2.out' }, 2);
+    tl.to('#title-wrap, #title-phases', { opacity: 0, y: -20, duration: 0.35, ease: 'power2.in' }, 4.6);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

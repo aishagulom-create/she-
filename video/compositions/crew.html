@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    #crew-frame { position: absolute; left: 222px; top: 40px; width: 1476px; height: 846px; border-radius: 18px; overflow: hidden; background: #f5f6fb; box-shadow: 0 30px 80px rgba(30, 34, 80, .18), 0 2px 6px rgba(30, 34, 80, .08); }
+    #crew-bar { position: absolute; left: 0; top: 0; right: 0; height: 56px; background: #fff; border-bottom: 1px solid #e6e8f0; display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 2; }
+    #crew-bar i { width: 12px; height: 12px; border-radius: 50%; background: #e3e5ee; display: block; }
+    #crew-url { margin-left: 14px; background: #f0f1f8; color: #4a4f6e; font-size: 18px; padding: 4px 14px; border-radius: 99px; }
+    #crew-who { margin-left: auto; color: #4f46e5; background: #eef0ff; font-weight: 700; font-size: 28px; padding: 2px 18px; border-radius: 99px; }
+    #crew-view { position: absolute; left: 0; top: 56px; width: 1476px; height: 790px; overflow: hidden; }
+    #crew-page { position: absolute; left: 0; top: 0; width: 1600px; height: 1729px; transform-origin: 0 0; }
+    #crew-page img { position: absolute; left: 0; top: 0; width: 1600px; height: 1729px; }
+    #crew-page .mark { position: absolute; border-style: solid; border-color: #4f46e5; background: rgba(79, 70, 229, .06); }
+    #crew-page .label { position: absolute; background: #12152b; color: #fff; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+  </style>
+  <div id="root" data-composition-id="crew" data-width="1920" data-height="1080">
+    <div id="crew-frame" data-layout-allow-overflow>
+      <div id="crew-bar"><i></i><i></i><i></i><span id="crew-url" data-layout-ignore>localhost:3000/#/crew</span><span id="crew-who">Student · My crew</span></div>
+      <div id="crew-view" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="crew-page">
+          <img id="crew-img" src="assets/shots/s_crew.png" alt="">
+      <div id="crew-m0" class="mark" style="left:278.328px;top:406.64px;width:1203.344px;height:315.844px;border-width:4.336px;border-radius:15.176px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="crew-l0" class="label" style="left:278.328px;top:341.6px;font-size:32.52px;padding:7.588px 15.176px;border-radius:10.84px">Crew of 8–10</div>
+      <div id="crew-m1" class="mark" style="left:259.889px;top:164.389px;width:620.221px;height:192.034px;border-width:4.055px;border-radius:14.194px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="crew-l1" class="label" style="left:259.889px;top:366.561px;font-size:30.415px;padding:7.097px 14.194px;border-radius:10.138px">Trained senior mentor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set('#crew-page', { x: 0, y: -2.597, scale: 0.923 }, 0);
+    tl.fromTo('#crew-view', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0);
+    tl.to('#crew-page', { x: 0, y: -2.597, scale: 0.923, duration: 2.4, ease: 'power2.inOut' }, 0);
+    tl.to('#crew-page', { x: -150.552, y: -204.256, scale: 1.033, duration: 2.6, ease: 'power2.inOut' }, 2.4);
+    tl.to('#crew-page', { x: -158.485, y: -220.031, scale: 1.042, duration: 1, ease: 'power2.inOut' }, 5);
+    tl.fromTo('#crew-m0', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 1.5);
+    tl.fromTo('#crew-l0', { opacity: 0, y: 10.84 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 1.62);
+    tl.to(['#crew-m0', '#crew-l0'], { opacity: 0, duration: 0.25, ease: 'power1.in' }, 3.45);
+    tl.fromTo('#crew-m1', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 3.6);
+    tl.fromTo('#crew-l1', { opacity: 0, y: -10.138 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 3.72);
+    
+    window.__timelines["crew"] = tl;
+  </script>
+</template>

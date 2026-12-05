@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    #roles-frame { position: absolute; left: 222px; top: 40px; width: 1476px; height: 846px; border-radius: 18px; overflow: hidden; background: #f5f6fb; box-shadow: 0 30px 80px rgba(30, 34, 80, .18), 0 2px 6px rgba(30, 34, 80, .08); }
+    #roles-bar { position: absolute; left: 0; top: 0; right: 0; height: 56px; background: #fff; border-bottom: 1px solid #e6e8f0; display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 2; }
+    #roles-bar i { width: 12px; height: 12px; border-radius: 50%; background: #e3e5ee; display: block; }
+    #roles-url { margin-left: 14px; background: #f0f1f8; color: #4a4f6e; font-size: 18px; padding: 4px 14px; border-radius: 99px; }
+    #roles-who { margin-left: auto; color: #4f46e5; background: #eef0ff; font-weight: 700; font-size: 28px; padding: 2px 18px; border-radius: 99px; }
+    #roles-view { position: absolute; left: 0; top: 56px; width: 1476px; height: 790px; overflow: hidden; }
+    #roles-page { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
+    #roles-page img { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
+    #roles-page .mark { position: absolute; border-style: solid; border-color: #4f46e5; background: rgba(79, 70, 229, .06); }
+    #roles-page .label { position: absolute; background: #12152b; color: #fff; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+  </style>
+  <div id="root" data-composition-id="roles" data-width="1920" data-height="1080">
+    <div id="roles-frame" data-layout-allow-overflow>
+      <div id="roles-bar"><i></i><i></i><i></i><span id="roles-url" data-layout-ignore>localhost:3000</span><span id="roles-who">Sign in</span></div>
+      <div id="roles-view" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="roles-page">
+          <img id="roles-img" src="assets/shots/login.png" alt="">
+      <div id="roles-m0" class="mark" style="left:225.67px;top:363.67px;width:383.317px;height:450.161px;border-width:4.165px;border-radius:14.578px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="roles-l0" class="label" style="left:225.67px;top:301.191px;font-size:31.239px;padding:7.289px 14.578px;border-radius:10.413px">Students</div>
+      <div id="roles-m1" class="mark" style="left:608.388px;top:363.731px;width:383.209px;height:584.537px;border-width:4.134px;border-radius:14.47px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="roles-l1" class="label" style="left:608.388px;top:301.716px;font-size:31.008px;padding:7.235px 14.47px;border-radius:10.336px">Mentors</div>
+      <div id="roles-m2" class="mark" style="left:991.12px;top:363.792px;width:383.072px;height:263.416px;border-width:4.104px;border-radius:14.364px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="roles-l2" class="label" style="left:991.12px;top:302.234px;font-size:30.779px;padding:7.182px 14.364px;border-radius:10.26px">Coordinator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set('#roles-page', { x: 0, y: -2.597, scale: 0.923 }, 0);
+    tl.fromTo('#roles-view', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0);
+    tl.to('#roles-page', { x: -51.66, y: -68.925, scale: 0.987, duration: 9.9, ease: 'none' }, 0);
+    tl.fromTo('#roles-m0', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 5.5);
+    tl.fromTo('#roles-l0', { opacity: 0, y: 10.413 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 5.62);
+    tl.to(['#roles-m0', '#roles-l0'], { opacity: 0, duration: 0.25, ease: 'power1.in' }, 6.45);
+    tl.fromTo('#roles-m1', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 6.6);
+    tl.fromTo('#roles-l1', { opacity: 0, y: 10.336 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 6.72);
+    tl.to(['#roles-m1', '#roles-l1'], { opacity: 0, duration: 0.25, ease: 'power1.in' }, 7.55);
+    tl.fromTo('#roles-m2', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 7.7);
+    tl.fromTo('#roles-l2', { opacity: 0, y: 10.26 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 7.82);
+    
+    window.__timelines["roles"] = tl;
+  </script>
+</template>

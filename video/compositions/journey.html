@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    #journey-frame { position: absolute; left: 222px; top: 40px; width: 1476px; height: 846px; border-radius: 18px; overflow: hidden; background: #f5f6fb; box-shadow: 0 30px 80px rgba(30, 34, 80, .18), 0 2px 6px rgba(30, 34, 80, .08); }
+    #journey-bar { position: absolute; left: 0; top: 0; right: 0; height: 56px; background: #fff; border-bottom: 1px solid #e6e8f0; display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 2; }
+    #journey-bar i { width: 12px; height: 12px; border-radius: 50%; background: #e3e5ee; display: block; }
+    #journey-url { margin-left: 14px; background: #f0f1f8; color: #4a4f6e; font-size: 18px; padding: 4px 14px; border-radius: 99px; }
+    #journey-who { margin-left: auto; color: #4f46e5; background: #eef0ff; font-weight: 700; font-size: 28px; padding: 2px 18px; border-radius: 99px; }
+    #journey-view { position: absolute; left: 0; top: 56px; width: 1476px; height: 790px; overflow: hidden; }
+    #journey-page { position: absolute; left: 0; top: 0; width: 1600px; height: 1225px; transform-origin: 0 0; }
+    #journey-page img { position: absolute; left: 0; top: 0; width: 1600px; height: 1225px; }
+    #journey-page .mark { position: absolute; border-style: solid; border-color: #4f46e5; background: rgba(79, 70, 229, .06); }
+    #journey-page .label { position: absolute; background: #12152b; color: #fff; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+  </style>
+  <div id="root" data-composition-id="journey" data-width="1920" data-height="1080">
+    <div id="journey-frame" data-layout-allow-overflow>
+      <div id="journey-bar"><i></i><i></i><i></i><span id="journey-url" data-layout-ignore>localhost:3000/#/journey</span><span id="journey-who">Student · My journey</span></div>
+      <div id="journey-view" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="journey-page">
+          <img id="journey-img" src="assets/shots/s_journey.png" alt="">
+      <div id="journey-m0" class="mark" style="left:261.343px;top:704.031px;width:410.642px;height:467.251px;border-width:3.328px;border-radius:11.65px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="journey-l0" class="label" style="left:261.343px;top:654.103px;font-size:24.964px;padding:5.825px 11.65px;border-radius:8.321px">You are here: deadlines pile up</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set('#journey-page', { x: 0, y: -66.25, scale: 0.923 }, 0);
+    tl.fromTo('#journey-view', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0);
+    tl.to('#journey-page', { x: 0, y: -66.25, scale: 0.923, duration: 1.4, ease: 'power2.inOut' }, 0);
+    tl.to('#journey-page', { x: -173.43, y: -624.362, scale: 1.199, duration: 2, ease: 'power2.inOut' }, 1.4);
+    tl.to('#journey-page', { x: -187.452, y: -676.576, scale: 1.218, duration: 3.7, ease: 'power2.inOut' }, 3.4);
+    tl.fromTo('#journey-m0', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 3.6);
+    tl.fromTo('#journey-l0', { opacity: 0, y: 8.321 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 3.72);
+    
+    window.__timelines["journey"] = tl;
+  </script>
+</template>

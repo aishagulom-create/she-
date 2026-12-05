@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    #coord-frame { position: absolute; left: 222px; top: 40px; width: 1476px; height: 846px; border-radius: 18px; overflow: hidden; background: #f5f6fb; box-shadow: 0 30px 80px rgba(30, 34, 80, .18), 0 2px 6px rgba(30, 34, 80, .08); }
+    #coord-bar { position: absolute; left: 0; top: 0; right: 0; height: 56px; background: #fff; border-bottom: 1px solid #e6e8f0; display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 2; }
+    #coord-bar i { width: 12px; height: 12px; border-radius: 50%; background: #e3e5ee; display: block; }
+    #coord-url { margin-left: 14px; background: #f0f1f8; color: #4a4f6e; font-size: 18px; padding: 4px 14px; border-radius: 99px; }
+    #coord-who { margin-left: auto; color: #4f46e5; background: #eef0ff; font-weight: 700; font-size: 28px; padding: 2px 18px; border-radius: 99px; }
+    #coord-view { position: absolute; left: 0; top: 56px; width: 1476px; height: 790px; overflow: hidden; }
+    #coord-page { position: absolute; left: 0; top: 0; width: 1600px; height: 1428px; transform-origin: 0 0; }
+    #coord-page img { position: absolute; left: 0; top: 0; width: 1600px; height: 1428px; }
+    #coord-page .mark { position: absolute; border-style: solid; border-color: #4f46e5; background: rgba(79, 70, 229, .06); }
+    #coord-page .label { position: absolute; background: #12152b; color: #fff; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+  </style>
+  <div id="root" data-composition-id="coord" data-width="1920" data-height="1080">
+    <div id="coord-frame" data-layout-allow-overflow>
+      <div id="coord-bar"><i></i><i></i><i></i><span id="coord-url" data-layout-ignore>localhost:3000/#/home</span><span id="coord-who">Coordinator · Overview</span></div>
+      <div id="coord-view" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="coord-page">
+          <img id="coord-img" src="assets/shots/c_home.png" alt="">
+      <div id="coord-m0" class="mark" style="left:259.417px;top:163.917px;width:1241.166px;height:121.916px;border-width:4.291px;border-radius:15.02px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="coord-l0" class="label" style="left:259.417px;top:99.546px;font-size:32.186px;padding:7.51px 15.02px;border-radius:10.729px">Red alerts → 24 hours</div>
+      <div id="coord-m1" class="mark" style="left:259.59px;top:284.84px;width:620.819px;height:355.507px;border-width:4.205px;border-radius:14.717px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="coord-l1" class="label" style="left:259.59px;top:221.768px;font-size:31.536px;padding:7.358px 14.717px;border-radius:10.512px">Belonging, week by week</div>
+      <div id="coord-m2" class="mark" style="left:1084.08px;top:164.58px;width:209.839px;height:120.589px;border-width:3.96px;border-radius:13.859px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="coord-l2" class="label" style="left:1084.08px;top:295.069px;font-size:29.699px;padding:6.93px 13.859px;border-radius:9.9px">Responded on time</div>
+      <div id="coord-m3" class="mark" style="left:899.475px;top:691.412px;width:581.05px;height:379.55px;border-width:3.763px;border-radius:13.169px;box-shadow:0 0 0 9999px rgba(18,21,43,0)"></div>
+      <div id="coord-l3" class="label" style="left:899.475px;top:634.974px;font-size:28.219px;padding:6.585px 13.169px;border-radius:9.406px">Every crew</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.set('#coord-page', { x: 0, y: -2.597, scale: 0.923 }, 0);
+    tl.fromTo('#coord-view', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0);
+    tl.to('#coord-page', { x: -29.52, y: -46.324, scale: 0.959, duration: 5, ease: 'none' }, 0);
+    tl.to('#coord-page', { x: -216.787, y: -517.353, scale: 1.061, duration: 1.8, ease: 'power2.inOut' }, 5);
+    tl.to('#coord-page', { x: -225.09, y: -546.688, scale: 1.07, duration: 2.9, ease: 'power2.inOut' }, 6.8);
+    tl.fromTo('#coord-m0', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 1);
+    tl.fromTo('#coord-l0', { opacity: 0, y: 10.729 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 1.12);
+    tl.to(['#coord-m0', '#coord-l0'], { opacity: 0, duration: 0.25, ease: 'power1.in' }, 3.45);
+    tl.fromTo('#coord-m1', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 3.6);
+    tl.fromTo('#coord-l1', { opacity: 0, y: 10.512 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 3.72);
+    tl.to(['#coord-m1', '#coord-l1'], { opacity: 0, duration: 0.25, ease: 'power1.in' }, 5.45);
+    tl.fromTo('#coord-m2', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 5.6);
+    tl.fromTo('#coord-l2', { opacity: 0, y: -9.9 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 5.72);
+    tl.to(['#coord-m2', '#coord-l2'], { opacity: 0, duration: 0.25, ease: 'power1.in' }, 7.05);
+    tl.fromTo('#coord-m3', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }, 7.2);
+    tl.fromTo('#coord-l3', { opacity: 0, y: 9.406 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 7.32);
+    
+    window.__timelines["coord"] = tl;
+  </script>
+</template>
